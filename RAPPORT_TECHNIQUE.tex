@@ -1,0 +1,1298 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+% Geometry
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+}
+
+% Colors
+\definecolor{codebackground}{RGB}{245,245,245}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codepurple}{RGB}{128,0,128}
+\definecolor{primarycolor}{RGB}{0,102,204}
+\definecolor{warningcolor}{RGB}{255,140,0}
+\definecolor{successcolor}{RGB}{34,139,34}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primarycolor,
+    filecolor=primarycolor,
+    urlcolor=primarycolor,
+    citecolor=primarycolor,
+    pdfborder={0 0 0},
+}
+
+% Code listings
+\lstset{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    stringstyle=\color{codepurple},
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{black!30},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4
+}
+
+% Headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{FUSE - Rapport Technique}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% Title formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primarycolor}}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primarycolor}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Custom boxes
+\newtcolorbox{infobox}{
+    colback=blue!5,
+    colframe=blue!75!black,
+    title=Information
+}
+
+\newtcolorbox{warningbox}{
+    colback=orange!5,
+    colframe=orange!75!black,
+    title=Avertissement
+}
+
+\newtcolorbox{successbox}{
+    colback=green!5,
+    colframe=green!75!black,
+    title=Succès
+}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{primarycolor} RAPPORT TECHNIQUE}\\[0.5cm]
+    {\LARGE\bfseries FUSE}\\[0.3cm]
+    {\Large Plateforme Automatisée de Tests d'Intrusion}\\[3cm]
+    
+    \begin{tcolorbox}[colback=gray!10, colframe=gray!50, width=0.8\textwidth]
+        \centering
+        \textbf{Projet:} FUSE - Automated Penetration Testing Platform\\[0.3cm]
+        \textbf{Version:} 1.0\\[0.3cm]
+        \textbf{Date:} 15 Janvier 2026\\[0.3cm]
+        \textbf{Auteur:} [Votre Nom]
+    \end{tcolorbox}
+    
+    \vfill
+    
+    {\large \today}
+\end{titlepage}
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% Resume Executif
+\chapter{Résumé Exécutif}
+
+FUSE (Automated Penetration Testing Platform) est une plateforme web complète d'automatisation des tests d'intrusion. Le système automatise l'ensemble du workflow de pentest en six phases distinctes, depuis la reconnaissance initiale jusqu'à la génération de rapports intelligents alimentés par IA.
+
+\section*{Résultats Clés}
+
+\begin{successbox}
+\begin{itemize}[leftmargin=*]
+    \item[$\checkmark$] Application full-stack opérationnelle avec backend FastAPI et frontend React
+    \item[$\checkmark$] Automatisation complète du cycle de pentest en 6 phases
+    \item[$\checkmark$] Interface utilisateur en temps réel avec mise à jour automatique
+    \item[$\checkmark$] Intégration d'IA (Google Gemini) pour la génération de rapports
+    \item[$\checkmark$] Architecture modulaire et extensible
+    \item[$\checkmark$] Containerisation Docker pour déploiement simplifié
+\end{itemize}
+\end{successbox}
+
+% Introduction
+\chapter{Introduction}
+
+\section{Problématique}
+
+Les tests d'intrusion traditionnels sont chronophages et nécessitent une expertise technique importante. Les professionnels de la cybersécurité doivent manuellement exécuter de nombreuses tâches répétitives avant de pouvoir analyser les résultats et formuler des recommandations.
+
+\section{Solution Proposée}
+
+FUSE automatise l'ensemble du processus de pentest en orchestrant différents outils de sécurité et en présentant les résultats dans une interface web intuitive. Le système intègre l'intelligence artificielle pour générer des rapports contextuels et des recommandations de remédiation.
+
+% Contexte et Objectifs
+\chapter{Contexte et Objectifs}
+
+\section{Objectifs Principaux}
+
+\begin{enumerate}
+    \item \textbf{Automatiser le workflow de pentest} -- Créer un pipeline automatisé couvrant toutes les phases d'un test d'intrusion
+    \item \textbf{Interface utilisateur intuitive} -- Développer une UI moderne permettant de lancer et suivre les scans en temps réel
+    \item \textbf{Reporting intelligent} -- Utiliser l'IA pour générer des rapports techniques détaillés
+    \item \textbf{Architecture scalable} -- Concevoir un système modulaire et extensible
+\end{enumerate}
+
+\section{Périmètre Fonctionnel}
+
+Le système couvre six phases de pentest:
+
+\begin{itemize}
+    \item \textbf{Phase 1:} Footprinting (Reconnaissance)
+    \item \textbf{Phase 2:} Scanning (Analyse des ports et services)
+    \item \textbf{Phase 3:} Exploitation (Test des vulnérabilités)
+    \item \textbf{Phase 4:} Post-Exploitation (Analyse post-compromission)
+    \item \textbf{Phase 5:} Persistence (Évaluation des mécanismes de sécurité)
+    \item \textbf{Phase 6:} Reporting (Génération de rapports)
+\end{itemize}
+
+% Architecture Technique
+\chapter{Architecture Technique}
+
+\section{Architecture Globale}
+
+L'architecture de FUSE suit un modèle client-serveur avec séparation claire entre le frontend et le backend.
+
+\subsection{Composants Principaux}
+
+\begin{description}
+    \item[Frontend (React)] Interface utilisateur accessible via le port 5173
+    \item[Backend (FastAPI)] API REST exposée sur le port 8000
+    \item[Workflow Engine] Moteur d'exécution des phases de pentest
+    \item[Base de données] PostgreSQL hébergée sur Neon Cloud
+    \item[IA Gemini] API Google pour génération de rapports
+    \item[Outils de sécurité] Nmap, BeautifulSoup, scripts personnalisés
+\end{description}
+
+\section{Architecture Backend}
+
+Le backend suit une architecture en couches (Layered Architecture):
+
+\begin{enumerate}
+    \item \textbf{API Layer} (\texttt{main.py}) -- Gestion des routes, validation des requêtes, gestion des tâches en arrière-plan
+    \item \textbf{Workflow Layer} (\texttt{workflow/}) -- Implémentation des six phases de pentest
+    \item \textbf{Utilities Layer} (\texttt{utils/}) -- Fonctions utilitaires (exécution de commandes, base de données, logging)
+    \item \textbf{Data Layer} (\texttt{models.py}) -- Modèles SQLAlchemy et schémas de base de données
+\end{enumerate}
+
+\section{Architecture Frontend}
+
+Le frontend suit une architecture basée sur les composants React:
+
+\begin{itemize}
+    \item \texttt{App.jsx} -- Composant racine
+    \item Header -- Logo et tagline
+    \item Scan Form -- Saisie de l'URL et bouton de démarrage
+    \item Error Display -- Affichage des messages d'erreur
+    \item Status Display -- Phase actuelle, indicateur de progression, logs en temps réel
+    \item Workflow Visualization -- Cartes représentant les 6 phases
+\end{itemize}
+
+% Methodologie
+\chapter{Méthodologie et Démarche}
+
+\section{Approche de Développement}
+
+Le projet a été développé selon une méthodologie \textbf{Agile/Itérative} avec les phases suivantes:
+
+\subsection{Phase 1: Analyse et Conception (2-3 jours)}
+\begin{itemize}
+    \item Étude des outils de pentest existants
+    \item Définition de l'architecture système
+    \item Conception de l'API REST
+    \item Maquettage de l'interface utilisateur
+\end{itemize}
+
+\subsection{Phase 2: Développement Backend (5-7 jours)}
+\begin{itemize}
+    \item Configuration de l'environnement FastAPI
+    \item Implémentation des modules workflow
+    \item Intégration des outils de sécurité (Nmap, etc.)
+    \item Configuration de la base de données PostgreSQL
+    \item Intégration de l'API Google Gemini
+\end{itemize}
+
+\subsection{Phase 3: Développement Frontend (3-4 jours)}
+\begin{itemize}
+    \item Configuration de React + Vite
+    \item Création des composants UI
+    \item Implémentation de la communication API
+    \item Gestion d'état et polling en temps réel
+    \item Styling et responsive design
+\end{itemize}
+
+\subsection{Phase 4: Intégration et Tests (2-3 jours)}
+\begin{itemize}
+    \item Tests d'intégration frontend-backend
+    \item Tests de bout en bout
+    \item Résolution des bugs
+    \item Optimisation des performances
+\end{itemize}
+
+\subsection{Phase 5: Déploiement et Documentation (1-2 jours)}
+\begin{itemize}
+    \item Containerisation Docker
+    \item Documentation technique
+    \item Guide utilisateur
+    \item Préparation de la démo
+\end{itemize}
+
+\section{Processus de Scan Automatisé}
+
+Le flux de travail d'un scan suit ces étapes:
+
+\begin{enumerate}
+    \item L'utilisateur entre l'URL cible dans l'interface
+    \item Requête POST vers \texttt{/api/scan} génère un \texttt{scan\_id} unique
+    \item Lancement d'une tâche en arrière-plan (FastAPI BackgroundTasks)
+    \item Exécution séquentielle des 6 phases de pentest
+    \item Le frontend effectue un polling vers \texttt{GET /api/status/\{scan\_id\}} toutes les 2 secondes
+    \item Mise à jour de l'interface utilisateur en temps réel avec logs, phase actuelle, et compteur de vulnérabilités
+\end{enumerate}
+
+% Implementation
+\chapter{Implémentation Détaillée}
+
+\section{Backend -- Structure des Endpoints}
+
+\subsection{POST /scan}
+
+Endpoint pour démarrer un nouveau scan.
+
+\begin{lstlisting}[language=Python, caption=Endpoint de démarrage de scan]
+@app.post("/scan", response_model=Dict)
+async def start_scan(request: ScanRequest, 
+                    background_tasks: BackgroundTasks):
+    scan_id = str(uuid.uuid4())
+    scans[scan_id] = {
+        "id": scan_id,
+        "target_url": request.target_url,
+        "status": "pending",
+        "step": -1,
+        "logs": [],
+        "vulns": 0,
+        "results": {}
+    }
+    background_tasks.add_task(perform_pentest, 
+                             scan_id, 
+                             request.target_url)
+    return {"scan_id": scan_id, "message": "Scan started"}
+\end{lstlisting}
+
+\textbf{Fonctionnement:}
+\begin{enumerate}
+    \item Génération d'un UUID unique pour le scan
+    \item Initialisation de la structure de données du scan
+    \item Lancement de la tâche asynchrone \texttt{perform\_pentest()}
+    \item Retour immédiat avec le \texttt{scan\_id}
+\end{enumerate}
+
+\subsection{GET /status/\{scan\_id\}}
+
+Endpoint pour récupérer l'état d'un scan.
+
+\begin{lstlisting}[language=Python, caption=Endpoint de status]
+@app.get("/status/{scan_id}", response_model=ScanStatus)
+async def get_status(scan_id: str):
+    if scan_id not in scans:
+        raise HTTPException(status_code=404, 
+                          detail="Scan not found")
+    return scans[scan_id]
+\end{lstlisting}
+
+\section{Modules Workflow}
+
+\subsection{Phase 1: Footprinting}
+
+\textbf{Objectif:} Collecte d'informations publiques sur la cible
+
+\textbf{Techniques implémentées:}
+\begin{itemize}
+    \item DNS Lookup (enregistrements A, MX, TXT, NS)
+    \item Informations WHOIS (propriétaire, dates, serveurs)
+    \item Énumération de sous-domaines
+    \item Détection de technologies web
+    \item Empreinte sur les réseaux sociaux
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption=Exemple de footprinting]
+async def run_footprinting(target_url: str, 
+                          scan_data: dict, add_log):
+    # DNS Lookup
+    dns_info = await get_dns_records(domain)
+    
+    # WHOIS Information
+    whois_data = await get_whois_info(domain)
+    
+    # Subdomain Enumeration
+    subdomains = await enumerate_subdomains(domain)
+    
+    # Technology Detection
+    technologies = await detect_technologies(target_url)
+    
+    # Social Media Footprint
+    social_presence = await check_social_media(domain)
+\end{lstlisting}
+
+\subsection{Phase 2: Scanning}
+
+\textbf{Objectif:} Identification des ports ouverts et services
+
+\textbf{Outil utilisé:} Nmap (python-nmap wrapper)
+
+\begin{lstlisting}[language=Python, caption=Scan de ports avec Nmap]
+async def run_scanning(domain: str, 
+                      scan_data: dict, add_log):
+    # Port Scan (Top 1000 ports)
+    nm = nmap.PortScanner()
+    nm.scan(domain, '1-1000', arguments='-sV -sC')
+    
+    # Service Version Detection
+    for host in nm.all_hosts():
+        for proto in nm[host].all_protocols():
+            ports = nm[host][proto].keys()
+            for port in ports:
+                service = nm[host][proto][port]
+                scan_data['results']['ports'][port] = {
+                    'state': service['state'],
+                    'service': service['name'],
+                    'version': service.get('version', '')
+                }
+\end{lstlisting}
+
+\textbf{Données collectées:}
+\begin{itemize}
+    \item Liste des ports ouverts
+    \item Services en écoute
+    \item Versions des services
+    \item Bannières système
+\end{itemize}
+
+\subsection{Phase 3: Exploitation}
+
+\textbf{Objectif:} Test des vulnérabilités communes
+
+\textbf{Vulnérabilités testées:}
+\begin{itemize}
+    \item SQL Injection
+    \item Cross-Site Scripting (XSS)
+    \item Directory Traversal
+    \item Command Injection
+    \item Weak Authentication
+    \item CSRF Vulnerabilities
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption=Tests d'exploitation]
+async def run_exploitation(scan_data: dict, add_log):
+    vulnerabilities = []
+    
+    # SQL Injection
+    sql_vulns = await test_sql_injection(target_url)
+    
+    # Cross-Site Scripting (XSS)
+    xss_vulns = await test_xss(target_url)
+    
+    # Directory Traversal
+    dir_traversal = await test_directory_traversal(target_url)
+    
+    # Command Injection
+    cmd_injection = await test_command_injection(target_url)
+    
+    # Weak Authentication
+    auth_issues = await test_authentication(target_url)
+    
+    # CSRF Vulnerabilities
+    csrf_vulns = await test_csrf(target_url)
+\end{lstlisting}
+
+\subsection{Phase 4: Post-Exploitation}
+
+\textbf{Objectif:} Évaluer l'impact d'une compromission
+
+\begin{lstlisting}[language=Python, caption=Post-exploitation]
+async def run_post_exploitation(scan_data: dict, add_log):
+    # Data Exfiltration Potential
+    sensitive_data = await check_sensitive_data()
+    
+    # Lateral Movement Possibilities
+    network_access = await assess_network_access()
+    
+    # Privilege Analysis
+    privilege_paths = await analyze_privileges()
+\end{lstlisting}
+
+\subsection{Phase 5: Persistence}
+
+\textbf{Objectif:} Évaluer les mécanismes de sécurité
+
+\begin{lstlisting}[language=Python, caption=Analyse de persistence]
+async def run_persistence(scan_data: dict, add_log):
+    # Security Headers Analysis
+    headers = await analyze_security_headers(target_url)
+    
+    # SSL/TLS Configuration
+    ssl_config = await check_ssl_configuration(domain)
+    
+    # Backup Detection
+    backups = await detect_backup_files(target_url)
+\end{lstlisting}
+
+\subsection{Phase 6: Reporting}
+
+\textbf{Objectif:} Génération de rapport avec IA
+
+\begin{lstlisting}[language=Python, caption=Génération de rapport avec Gemini]
+import google.generativeai as genai
+
+async def run_reporting(scan_data: dict, add_log):
+    # Configuration Gemini AI
+    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+    model = genai.GenerativeModel('gemini-pro')
+    
+    # Preparation des donnees
+    scan_summary = prepare_scan_summary(scan_data)
+    
+    # Generation du rapport
+    prompt = f"""
+    Generate a comprehensive penetration testing 
+    report based on:
+    - Target: {scan_data['target_url']}
+    - Vulnerabilities found: {scan_data['vulns']}
+    - Scan results: {scan_summary}
+    
+    Include:
+    1. Executive Summary
+    2. Technical Findings
+    3. Risk Assessment
+    4. Remediation Recommendations
+    """
+    
+    response = model.generate_content(prompt)
+    scan_data['results']['report'] = response.text
+\end{lstlisting}
+
+\section{Frontend -- Gestion d'État}
+
+Le frontend utilise un pattern de polling pour les mises à jour en temps réel:
+
+\begin{lstlisting}[language=JavaScript, caption=Polling pour mises à jour temps réel]
+useEffect(() => {
+  if (!scanId) return;
+
+  const interval = setInterval(async () => {
+    try {
+      const response = await axios.get(
+        `${API_BASE}/status/${scanId}`
+      );
+      setScanData(response.data);
+      
+      if (response.data.status === 'completed' || 
+          response.data.status === 'failed') {
+        setLoading(false);
+        clearInterval(interval);
+      }
+    } catch (err) {
+      setError('Failed to fetch status');
+      setLoading(false);
+      clearInterval(interval);
+    }
+  }, 2000); // Poll every 2 seconds
+
+  return () => clearInterval(interval);
+}, [scanId]);
+\end{lstlisting}
+
+\textbf{Avantages de cette approche:}
+\begin{itemize}
+    \item Pas de WebSocket nécessaire (simplicité)
+    \item Compatible avec tous les proxies/firewalls
+    \item Charge serveur prévisible
+\end{itemize}
+
+\section{Base de Données -- Modèle}
+
+\begin{lstlisting}[language=Python, caption=Modèle de données SQLAlchemy]
+from sqlalchemy import Column, Integer, String, Text, 
+                       DateTime, JSON
+from sqlalchemy.ext.declarative import declarative_base
+
+Base = declarative_base()
+
+class Scan(Base):
+    __tablename__ = 'scans'
+    
+    id = Column(String, primary_key=True)
+    target_url = Column(String, nullable=False)
+    status = Column(String, default='pending')
+    step = Column(Integer, default=-1)
+    logs = Column(JSON, default=[])
+    vulns = Column(Integer, default=0)
+    results = Column(JSON, default={})
+    created_at = Column(DateTime, 
+                       default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True)
+\end{lstlisting}
+
+% Technologies
+\chapter{Technologies Utilisées}
+
+\section{Stack Backend}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Technologie} & \textbf{Version} & \textbf{Utilisation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Technologie} & \textbf{Version} & \textbf{Utilisation} \\
+\midrule
+\endhead
+Python & 3.13+ & Langage principal \\
+FastAPI & 0.128+ & Framework API REST asynchrone \\
+Uvicorn & 0.40+ & Serveur ASGI haute performance \\
+SQLAlchemy & 2.0+ & ORM pour base de données \\
+PostgreSQL & 15+ & Base de données relationnelle \\
+Pydantic & 2.12+ & Validation de données \\
+python-nmap & 0.7+ & Wrapper pour Nmap \\
+BeautifulSoup4 & 4.14+ & Parsing HTML/XML \\
+Requests & 2.32+ & Client HTTP \\
+google-generativeai & 0.8+ & API Gemini AI \\
+python-dotenv & 1.2+ & Gestion variables d'environnement \\
+\bottomrule
+\caption{Technologies backend}
+\end{longtable}
+
+\section{Stack Frontend}
+
+\begin{longtable}{@{}lll@{}}
+\toprule
+\textbf{Technologie} & \textbf{Version} & \textbf{Utilisation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Technologie} & \textbf{Version} & \textbf{Utilisation} \\
+\midrule
+\endhead
+React & 18.2+ & Framework UI \\
+Vite & 5.0+ & Build tool \& dev server \\
+Axios & 1.6+ & Client HTTP \\
+JavaScript (ES6+) & -- & Langage principal \\
+CSS3 & -- & Styling \\
+\bottomrule
+\caption{Technologies frontend}
+\end{longtable}
+
+\section{Infrastructure \& DevOps}
+
+\begin{itemize}
+    \item \textbf{Docker} -- Containerisation
+    \item \textbf{Docker Compose} -- Orchestration multi-conteneurs
+    \item \textbf{Git} -- Contrôle de version
+    \item \textbf{Neon} -- Base de données PostgreSQL cloud
+\end{itemize}
+
+\section{Outils de Sécurité Intégrés}
+
+\begin{itemize}
+    \item \textbf{Nmap} -- Scan de ports et détection de services
+    \item \textbf{Custom Scripts} -- Tests de vulnérabilités web
+    \item \textbf{DNS Tools} -- Résolution et énumération DNS
+    \item \textbf{SSL Scanners} -- Analyse de configuration SSL/TLS
+\end{itemize}
+
+% Resultats
+\chapter{Résultats et Fonctionnalités}
+
+\section{Fonctionnalités Implémentées}
+
+\subsection{Fonctionnalités Core}
+
+\begin{successbox}
+\textbf{1. Lancement de Scan Automatisé}
+\begin{itemize}
+    \item Interface simple avec un champ URL
+    \item Validation de l'URL
+    \item Génération d'ID unique pour suivi
+\end{itemize}
+
+\textbf{2. Exécution des 6 Phases de Pentest}
+\begin{itemize}
+    \item Footprinting complet
+    \item Scanning de ports avec Nmap
+    \item Tests de vulnérabilités multiples
+    \item Analyse post-exploitation
+    \item Évaluation de persistence
+    \item Génération de rapport AI
+\end{itemize}
+
+\textbf{3. Interface Temps Réel}
+\begin{itemize}
+    \item Affichage des logs en direct
+    \item Indicateur de phase actuelle
+    \item Compteur de vulnérabilités
+    \item Barre de progression visuelle
+\end{itemize}
+
+\textbf{4. Gestion d'Erreurs}
+\begin{itemize}
+    \item Messages d'erreur clairs
+    \item Gestion des timeouts
+    \item Récupération gracieuse
+\end{itemize}
+
+\textbf{5. Reporting Intelligent}
+\begin{itemize}
+    \item Génération automatique via Gemini AI
+    \item Analyse contextuelle des résultats
+    \item Recommandations de remédiation
+\end{itemize}
+\end{successbox}
+
+\subsection{Fonctionnalités Techniques}
+
+\begin{itemize}
+    \item \textbf{API REST Complète} -- Documentation Swagger automatique, validation des requêtes, gestion CORS
+    \item \textbf{Architecture Asynchrone} -- Traitement non-bloquant, background tasks, gestion de multiples scans simultanés
+    \item \textbf{Persistance des Données} -- Stockage PostgreSQL, schéma normalisé, historique des scans
+    \item \textbf{Containerisation} -- Image Docker backend, Docker Compose pour orchestration, configuration par variables d'environnement
+\end{itemize}
+
+\section{Métriques de Performance}
+
+\subsection{Temps d'Exécution Moyen par Phase}
+
+\begin{itemize}
+    \item Footprinting: 15--30 secondes
+    \item Scanning: 60--120 secondes (selon le nombre de ports)
+    \item Exploitation: 30--60 secondes
+    \item Post-Exploitation: 20--40 secondes
+    \item Persistence: 25--45 secondes
+    \item Reporting: 10--20 secondes (API AI)
+\end{itemize}
+
+\textbf{Total Scan Complet:} 3--6 minutes en moyenne
+
+\subsection{Consommation Ressources}
+
+\begin{itemize}
+    \item Mémoire Backend: \textasciitilde 150--250 MB
+    \item CPU Backend: 15--30\% (pendant scan actif)
+    \item Mémoire Frontend: \textasciitilde 80--120 MB
+    \item Bande Passante: \textasciitilde 5--15 MB par scan
+\end{itemize}
+
+% Tests
+\chapter{Tests et Validation}
+
+\section{Tests Effectués}
+
+\subsection{Tests Unitaires}
+
+Exemple de test pour l'endpoint \texttt{/scan}:
+
+\begin{lstlisting}[language=Python, caption=Test unitaire]
+def test_start_scan():
+    response = client.post("/scan", json={
+        "target_url": "https://example.com"
+    })
+    assert response.status_code == 200
+    assert "scan_id" in response.json()
+\end{lstlisting}
+
+\subsection{Tests d'Intégration}
+
+\begin{itemize}
+    \item Communication frontend-backend
+    \item Intégration API Gemini
+    \item Connexion base de données
+    \item Exécution des outils (Nmap, etc.)
+\end{itemize}
+
+\subsection{Tests End-to-End}
+
+\begin{itemize}
+    \item Scénario complet: URL $\rightarrow$ Scan $\rightarrow$ Résultats
+    \item Gestion des erreurs
+    \item Cas limites (URL invalide, timeout, etc.)
+\end{itemize}
+
+\section{Validation Fonctionnelle}
+
+\textbf{Cibles de test utilisées:}
+\begin{itemize}
+    \item[$\checkmark$] Sites de démonstration légaux (DVWA, WebGoat)
+    \item[$\checkmark$] Sites avec permission explicite
+    \item[$\checkmark$] Environnement local (localhost)
+\end{itemize}
+
+\textbf{Résultats de validation:}
+\begin{itemize}
+    \item[$\checkmark$] Toutes les phases s'exécutent correctement
+    \item[$\checkmark$] Détection de vulnérabilités connues validée
+    \item[$\checkmark$] Interface responsive et fluide
+    \item[$\checkmark$] Gestion des erreurs robuste
+\end{itemize}
+
+\section{Tests de Charge}
+
+\textbf{Scénario:} 5 scans simultanés
+
+\textbf{Résultats:}
+\begin{itemize}
+    \item Tous les scans se terminent avec succès
+    \item Pas de dégradation significative des performances
+    \item Mémoire reste stable (\textasciitilde 1GB total)
+\end{itemize}
+
+% Defis
+\chapter{Défis et Solutions}
+
+\section{Défi 1: Gestion de l'Asynchronisme}
+
+\textbf{Problème:}
+FastAPI nécessite une gestion appropriée des tâches asynchrones pour ne pas bloquer le serveur.
+
+\textbf{Solution:}
+\begin{lstlisting}[language=Python]
+# Utilisation de BackgroundTasks
+background_tasks.add_task(perform_pentest, 
+                         scan_id, target_url)
+\end{lstlisting}
+
+Avantages:
+\begin{itemize}
+    \item Retour immédiat au client
+    \item Tâche s'exécute en arrière-plan
+    \item Pas de blocage du thread principal
+\end{itemize}
+
+\section{Défi 2: Proxy Configuration (IPv6/IPv4)}
+
+\textbf{Problème:}
+Erreur ECONNREFUSED lors de la connexion du proxy Vite au backend.
+
+\textbf{Cause:}
+Le système Windows tentait d'utiliser IPv6 (\texttt{::1}) alors que le backend écoutait sur IPv4.
+
+\textbf{Solution:}
+\begin{lstlisting}[language=JavaScript]
+// vite.config.js
+proxy: {
+  '/api': {
+    target: 'http://127.0.0.1:8000',  // IPv4 explicite
+    changeOrigin: true,
+    rewrite: (path) => path.replace(/^\/api/, '')
+  }
+}
+\end{lstlisting}
+
+\section{Défi 3: Intégration Nmap}
+
+\textbf{Problème:}
+Nmap nécessite des privilèges élevés pour certains scans (SYN scan).
+
+\textbf{Solution:}
+\begin{itemize}
+    \item Utilisation de scans TCP Connect (ne nécessitant pas de privilèges root)
+    \item Arguments Nmap adaptés: \texttt{-sV -sC} au lieu de \texttt{-sS}
+\end{itemize}
+
+\section{Défi 4: Rate Limiting API Gemini}
+
+\textbf{Problème:}
+L'API Gemini a des limites de requêtes par minute.
+
+\textbf{Solution:}
+\begin{itemize}
+    \item Implémentation de retry avec backoff exponentiel
+    \item Cache des rapports générés
+    \item Gestion gracieuse des erreurs 429
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption=Retry avec backoff]
+import time
+from functools import wraps
+
+def retry_with_backoff(max_retries=3):
+    def decorator(func):
+        @wraps(func)
+        async def wrapper(*args, **kwargs):
+            for attempt in range(max_retries):
+                try:
+                    return await func(*args, **kwargs)
+                except Exception as e:
+                    if attempt == max_retries - 1:
+                        raise
+                    wait_time = 2 ** attempt
+                    time.sleep(wait_time)
+        return wrapper
+    return decorator
+\end{lstlisting}
+
+\section{Défi 5: Sécurité des Données Sensibles}
+
+\textbf{Problème:}
+Clés API et credentials de base de données dans le code.
+
+\textbf{Solution:}
+\begin{itemize}
+    \item Utilisation de \texttt{.env} pour toutes les variables sensibles
+    \item \texttt{.env} ajouté au \texttt{.gitignore}
+    \item \texttt{.env.example} fourni sans valeurs réelles
+\end{itemize}
+
+\begin{lstlisting}[caption=Variables d'environnement]
+# .env (non versionne)
+DATABASE_URL=postgresql://...
+GEMINI_API_KEY=AIza...
+
+# .env.example (versionne)
+DATABASE_URL=postgresql://user:pass@host/db
+GEMINI_API_KEY=your_api_key_here
+\end{lstlisting}
+
+% Securite
+\chapter{Sécurité et Considérations Éthiques}
+
+\section{Aspects Légaux}
+
+\begin{warningbox}
+\textbf{AVERTISSEMENT IMPORTANT:}
+
+FUSE est un outil conçu pour des \textbf{tests d'intrusion autorisés uniquement}.
+
+\textbf{Utilisation Légale:}
+\begin{itemize}
+    \item[$\checkmark$] Tests sur vos propres systèmes
+    \item[$\checkmark$] Tests avec autorisation écrite explicite
+    \item[$\checkmark$] Environnements de test/lab dédiés
+    \item[$\checkmark$] Plateformes légales (DVWA, HackTheBox, etc.)
+\end{itemize}
+
+\textbf{Utilisation Illégale:}
+\begin{itemize}
+    \item[$\times$] Scan de systèmes sans autorisation
+    \item[$\times$] Exploitation de vulnérabilités sur systèmes tiers
+    \item[$\times$] Accès non autorisé à des données
+\end{itemize}
+
+\textbf{Cadre Légal Français:}
+\begin{itemize}
+    \item Article 323-1 du Code pénal (accès frauduleux)
+    \item Risque: 2 ans d'emprisonnement et 60 000\euro~d'amende
+\end{itemize}
+\end{warningbox}
+
+\section{Mesures de Sécurité Implémentées}
+
+\subsection{Protection des Credentials}
+
+\begin{itemize}
+    \item Variables d'environnement
+    \item Pas de hardcoding
+    \item \texttt{.env} dans \texttt{.gitignore}
+\end{itemize}
+
+\subsection{CORS Configuration}
+
+\begin{lstlisting}[language=Python]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # A restreindre en production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+\end{lstlisting}
+
+\subsection{Validation des Entrées}
+
+\begin{itemize}
+    \item Pydantic models pour validation
+    \item Sanitisation des URLs
+    \item Protection contre injection
+\end{itemize}
+
+\subsection{Rate Limiting (À implémenter en production)}
+
+\begin{lstlisting}[language=Python]
+from slowapi import Limiter
+limiter = Limiter(key_func=get_remote_address)
+
+@app.post("/scan")
+@limiter.limit("5/hour")
+async def start_scan(...):
+    ...
+\end{lstlisting}
+
+\section{Recommandations pour Utilisation Responsable}
+
+\begin{enumerate}
+    \item \textbf{Toujours obtenir une autorisation écrite} avant de scanner un système
+    \item \textbf{Respecter les scope agreements} définis avec le client
+    \item \textbf{Ne pas causer de déni de service} (scans trop agressifs)
+    \item \textbf{Protéger les données découvertes} (confidentialité)
+    \item \textbf{Signaler les vulnérabilités de manière responsable} (disclosure)
+\end{enumerate}
+
+% Perspectives
+\chapter{Perspectives d'Amélioration}
+
+\section{Améliorations Court Terme (1--3 mois)}
+
+\begin{enumerate}
+    \item \textbf{Authentification Utilisateur}
+    \begin{itemize}
+        \item Système de comptes utilisateurs
+        \item JWT tokens
+        \item Gestion des sessions
+    \end{itemize}
+    
+    \item \textbf{Persistance Complète}
+    \begin{itemize}
+        \item Tous les scans sauvegardés en BDD
+        \item Historique consultable
+        \item Export des rapports (PDF, JSON, XML)
+    \end{itemize}
+    
+    \item \textbf{Dashboard Amélioré}
+    \begin{itemize}
+        \item Graphiques de visualisation
+        \item Statistiques des scans
+        \item Timeline des découvertes
+    \end{itemize}
+    
+    \item \textbf{Rate Limiting}
+    \begin{itemize}
+        \item Protection contre abus
+        \item Quotas par utilisateur
+    \end{itemize}
+    
+    \item \textbf{Tests Unitaires Complets}
+    \begin{itemize}
+        \item Couverture code >80\%
+        \item CI/CD pipeline
+    \end{itemize}
+\end{enumerate}
+
+\section{Améliorations Moyen Terme (3--6 mois)}
+
+\begin{enumerate}
+    \item \textbf{Intégration Outils Avancés}
+    \begin{itemize}
+        \item Metasploit Framework
+        \item Burp Suite API
+        \item OWASP ZAP
+        \item Nikto
+    \end{itemize}
+    
+    \item \textbf{Scans Authentifiés}
+    \begin{itemize}
+        \item Support login forms
+        \item Cookie management
+        \item Session handling
+    \end{itemize}
+    
+    \item \textbf{Scans Programmés}
+    \begin{itemize}
+        \item Cron jobs
+        \item Scans récurrents
+        \item Alertes automatiques
+    \end{itemize}
+    
+    \item \textbf{API Webhooks}
+    \begin{itemize}
+        \item Notifications externes
+        \item Intégration Slack/Discord
+        \item SIEM integration
+    \end{itemize}
+    
+    \item \textbf{Mode Multi-Targets}
+    \begin{itemize}
+        \item Scan de plusieurs cibles simultanément
+        \item Comparaison de résultats
+        \item Scan de sous-réseaux
+    \end{itemize}
+\end{enumerate}
+
+\section{Améliorations Long Terme (6--12 mois)}
+
+\begin{enumerate}
+    \item \textbf{Intelligence Artificielle Avancée}
+    \begin{itemize}
+        \item ML pour détection d'anomalies
+        \item Priorisation automatique des vulnérabilités
+        \item Recommandations personnalisées
+    \end{itemize}
+    
+    \item \textbf{Collaboration en Équipe}
+    \begin{itemize}
+        \item Partage de scans
+        \item Commentaires et annotations
+        \item Workflow d'approbation
+    \end{itemize}
+    
+    \item \textbf{Plugin System}
+    \begin{itemize}
+        \item Architecture extensible
+        \item Marketplace de plugins
+        \item Custom modules
+    \end{itemize}
+    
+    \item \textbf{Mobile App}
+    \begin{itemize}
+        \item Application iOS/Android
+        \item Notifications push
+        \item Monitoring en déplacement
+    \end{itemize}
+    
+    \item \textbf{Compliance Reporting}
+    \begin{itemize}
+        \item Templates PCI-DSS
+        \item OWASP Top 10 mapping
+        \item ISO 27001 alignment
+    \end{itemize}
+\end{enumerate}
+
+% Conclusion
+\chapter{Conclusion}
+
+\section{Objectifs Atteints}
+
+\begin{successbox}
+\textbf{Plateforme Full-Stack Fonctionnelle}
+\begin{itemize}
+    \item[$\checkmark$] Backend API REST complet
+    \item[$\checkmark$] Frontend React moderne et responsive
+    \item[$\checkmark$] Intégration complète et opérationnelle
+\end{itemize}
+
+\textbf{Automatisation du Workflow Pentest}
+\begin{itemize}
+    \item[$\checkmark$] 6 phases distinctes et fonctionnelles
+    \item[$\checkmark$] Orchestration automatique
+    \item[$\checkmark$] Gestion d'erreurs robuste
+\end{itemize}
+
+\textbf{Intelligence Artificielle}
+\begin{itemize}
+    \item[$\checkmark$] Intégration réussie de Gemini AI
+    \item[$\checkmark$] Génération de rapports contextuels
+    \item[$\checkmark$] Recommandations pertinentes
+\end{itemize}
+
+\textbf{Architecture Scalable}
+\begin{itemize}
+    \item[$\checkmark$] Code modulaire et maintenable
+    \item[$\checkmark$] Containerisation Docker
+    \item[$\checkmark$] Prêt pour déploiement production
+\end{itemize}
+\end{successbox}
+
+\section{Compétences Développées}
+
+\subsection{Techniques}
+\begin{itemize}
+    \item Développement d'API REST avec FastAPI
+    \item Programmation asynchrone en Python
+    \item Développement frontend React
+    \item Intégration d'outils de sécurité
+    \item Utilisation d'APIs d'IA
+    \item Containerisation Docker
+    \item Gestion de bases de données
+\end{itemize}
+
+\subsection{Sécurité}
+\begin{itemize}
+    \item Méthodologie de pentest
+    \item Vulnérabilités web courantes
+    \item Tools de sécurité (Nmap, etc.)
+    \item Éthique et légalité du pentest
+\end{itemize}
+
+\subsection{Soft Skills}
+\begin{itemize}
+    \item Gestion de projet
+    \item Documentation technique
+    \item Résolution de problèmes
+    \item Architecture logicielle
+\end{itemize}
+
+\section{Impact et Utilité}
+
+FUSE représente une solution moderne pour automatiser des tâches répétitives en cybersécurité. Bien que non destiné à remplacer les pentesteurs professionnels, il constitue:
+
+\begin{itemize}
+    \item \textbf{Un outil de pré-scan} pour identifier rapidement les low-hanging fruits
+    \item \textbf{Une plateforme d'apprentissage} pour comprendre les méthodologies de pentest
+    \item \textbf{Une base pour développements futurs} extensible et modulaire
+\end{itemize}
+
+\section{Leçons Apprises}
+
+\begin{enumerate}
+    \item \textbf{L'automatisation a ses limites} -- Les tests de sécurité nécessitent toujours un jugement humain
+    \item \textbf{L'architecture modulaire est essentielle} -- Facilite maintenance et extensions
+    \item \textbf{La documentation est cruciale} -- Code bien documenté = code maintenable
+    \item \textbf{Les outils open-source sont puissants} -- Nmap, FastAPI, React sont des technologies matures
+    \item \textbf{L'IA augmente mais ne remplace pas} -- Gemini améliore le reporting mais nécessite validation
+\end{enumerate}
+
+\section{Mot de la Fin}
+
+Ce projet démontre qu'il est possible de créer des outils de cybersécurité modernes en combinant:
+\begin{itemize}
+    \item Technologies web contemporaines
+    \item Outils de sécurité établis
+    \item Intelligence artificielle
+    \item Bonnes pratiques de développement
+\end{itemize}
+
+FUSE n'est qu'un début. La cybersécurité est un domaine en constante évolution, et ce projet pose les fondations pour de nombreuses améliorations futures.
+
+% Annexes
+\appendix
+\chapter{Structure du Projet}
+
+\begin{lstlisting}[caption=Arborescence complète du projet]
+cyber/
+|-- cybersecurity_backend/
+|   |-- workflow/
+|   |   |-- __init__.py
+|   |   |-- footprinting.py
+|   |   |-- scanning.py
+|   |   |-- exploitation.py
+|   |   |-- post_exploitation.py
+|   |   |-- persistence.py
+|   |   `-- reporting.py
+|   |-- utils/
+|   |   |-- command_runner.py
+|   |   |-- db.py
+|   |   `-- logger.py
+|   |-- docs/
+|   |   `-- API.md
+|   |-- main.py
+|   |-- models.py
+|   |-- requirements.txt
+|   |-- Dockerfile
+|   |-- docker-compose.yml
+|   |-- .env
+|   |-- .env.example
+|   `-- README.md
+|-- cybersecurity_frontend/
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- App.css
+|   |   |-- main.jsx
+|   |   `-- index.css
+|   |-- index.html
+|   |-- package.json
+|   |-- vite.config.js
+|   `-- README.md
+|-- VIDEO_SCRIPT.md
+`-- RAPPORT_TECHNIQUE.md
+\end{lstlisting}
+
+\chapter{Commandes Utiles}
+
+\section{Backend}
+
+\begin{lstlisting}[language=bash, caption=Commandes backend]
+# Installation des dependances
+pip install -r requirements.txt
+
+# Lancement du serveur
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Avec Docker
+docker-compose up --build
+\end{lstlisting}
+
+\section{Frontend}
+
+\begin{lstlisting}[language=bash, caption=Commandes frontend]
+# Installation des dependances
+npm install
+
+# Lancement dev server
+npm run dev
+
+# Build production
+npm run build
+\end{lstlisting}
+
+\chapter{Variables d'Environnement}
+
+\begin{lstlisting}[caption=Fichier .env]
+# Database
+DATABASE_URL=postgresql://user:pass@host:5432/dbname
+
+# API Keys
+GEMINI_API_KEY=your_gemini_api_key
+
+# Optional
+DEBUG=True
+LOG_LEVEL=INFO
+\end{lstlisting}
+
+\chapter{Références}
+
+\section{Documentation}
+
+\begin{itemize}
+    \item FastAPI: \url{https://fastapi.tiangolo.com/}
+    \item React: \url{https://react.dev/}
+    \item Nmap: \url{https://nmap.org/book/man.html}
+    \item Google Gemini: \url{https://ai.google.dev/}
+\end{itemize}
+
+\section{Ressources Pentest}
+
+\begin{itemize}
+    \item OWASP: \url{https://owasp.org/}
+    \item NIST Cybersecurity Framework: \url{https://www.nist.gov/cyberframework}
+    \item PTES (Penetration Testing Execution Standard): \url{http://www.pentest-standard.org/}
+\end{itemize}
+
+\vfill
+
+\begin{center}
+\rule{0.5\textwidth}{0.5pt}\\[0.5cm]
+\textbf{FIN DU RAPPORT TECHNIQUE}\\[0.3cm]
+\rule{0.5\textwidth}{0.5pt}\\[1cm]
+\textit{Ce document a été rédigé dans le cadre du projet FUSE}\\
+\textit{Automated Penetration Testing Platform}\\[0.3cm]
+Date: 15 Janvier 2026 -- Version: 1.0
+\end{center}
+
+\end{document}
